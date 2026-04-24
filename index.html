@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roast Generator 🔥</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff4d4d, #ff9900);
+        color: white;
+        text-align: center;
+        padding: 50px;
+    }
+    h1 {
+        font-size: 3em;
+    }
+    #roast {
+        margin: 30px auto;
+        font-size: 1.5em;
+        max-width: 600px;
+        background: rgba(0,0,0,0.2);
+        padding: 20px;
+        border-radius: 15px;
+    }
+    button {
+        padding: 15px 25px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+    }
+    .generate {
+        background: #000;
+        color: white;
+    }
+    .mode {
+        background: white;
+        color: black;
+    }
+    input {
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🔥 Roast Generator 🔥</h1>
+
+<input type="text" id="nameInput" placeholder="Enter name (optional)">
+<br>
+
+<div id="roast">Press the button and get cooked 😈</div>
+
+<button class="generate" onclick="generateRoast()">Generate Roast</button>
+<button class="mode" onclick="toggleMode()">Mode: Normal</button>
+
+<script>
+let savage = false;
+
+const normalRoasts = [
+    "You swing like you're scared of the ball.",
+    "I've seen better aim from someone blindfolded.",
+    "You run bases like you're stuck in slow motion.",
+    "Even a tee would strike you out.",
+    "Your stats look like a glitch."
+];
+
+const savageRoasts = [
+    "You couldn't hit water if you fell out of a boat.",
+    "Your swing is so bad it should come with a warning label.",
+    "I've seen toddlers with better coordination.",
+    "You're the reason the team needs mercy rules.",
+    "You make benchwarmers look like MVPs."
+];
+
+function generateRoast() {
+    let name = document.getElementById("nameInput").value;
+    let list = savage ? savageRoasts : normalRoasts;
+    let roast = list[Math.floor(Math.random() * list.length)];
+
+    if (name) {
+        roast = name + ", " + roast;
+    }
+
+    document.getElementById("roast").innerText = roast;
+}
+
+function toggleMode() {
+    savage = !savage;
+    document.querySelector(".mode").innerText = "Mode: " + (savage ? "Savage 😈" : "Normal");
+}
+</script>
+
+</body>
+</html>
